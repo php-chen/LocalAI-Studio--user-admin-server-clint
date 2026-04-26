@@ -1,11 +1,22 @@
 import React from 'react';
-import { Layout, Dropdown, Badge, Avatar, Space } from 'antd';
+import { Layout, Dropdown, Badge, Avatar, Space, message } from 'antd';
 import { BellOutlined, UserOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
 
 const { Header: AntHeader } = Layout;
 
 const Header: React.FC = () => {
+  const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+  const handleLogout = () => {
+    // 清除本地存储的用户信息和token
+    localStorage.removeItem('user');
+    localStorage.removeItem('access_token');
+    message.success('退出登录成功');
+    // 重定向到登录页面
+    navigate('/login');
+  };
 
   const menuItems = [
     {
@@ -15,6 +26,11 @@ const Header: React.FC = () => {
     {
       key: 'settings',
       label: '设置',
+    },
+    {
+      key: 'logout',
+      label: '退出登录',
+      onClick: handleLogout,
     },
   ];
 

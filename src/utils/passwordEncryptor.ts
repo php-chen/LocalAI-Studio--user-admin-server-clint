@@ -72,11 +72,13 @@ class PasswordEncryptor {
     }
 
 
+
     const parsedKey = this.parsePublicKey(this.publicKey);
 
     const publicKeyDER = this.base64ToArrayBuffer(parsedKey);
 
     try {
+      console.log('开始导入公钥');
       const publicKey = await this.crypto.importKey(
         'spki',
         publicKeyDER,
@@ -108,6 +110,8 @@ class PasswordEncryptor {
       const result = this.arrayBufferToBase64(encrypted);
       return result;
     } catch (error) {
+      console.error('RSA encryption error:', error);
+      console.error('Error details:', error.message);
       throw error;
     }
   }
@@ -156,6 +160,10 @@ class PasswordEncryptor {
 
   hasPublicKey(): boolean {
     return this.publicKey !== null;
+  }
+
+  setPublicKey(key: string): void {
+    this.publicKey = key;
   }
 }
 

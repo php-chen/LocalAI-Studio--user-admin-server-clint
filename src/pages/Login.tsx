@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button, Checkbox, Form, Input, message } from 'antd';
 import { LockOutlined, UserOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import api from '../api/axios';
 import { passwordEncryptor } from '../utils/passwordEncryptor';
 
@@ -33,8 +33,8 @@ const Login: React.FC = () => {
     // 清空画布
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
-    // 生成随机验证码
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    // 生成随机验证码，移除容易混淆的字符（1, l, 0, o）
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
     let text = '';
     for (let i = 0; i < 6; i++) {
       text += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -276,6 +276,13 @@ const Login: React.FC = () => {
                 登录
               </Button>
             </Form.Item>
+
+            <div className="text-center mb-6">
+              <span className="text-blue-600">还没有账号？</span>
+              <Link to="/register" className="text-blue-600 hover:text-blue-800 text-sm ml-1 font-medium">
+                立即注册
+              </Link>
+            </div>
 
             <div className="text-center text-blue-500 text-sm">
               © 2026 后台管理系统. 保留所有权利

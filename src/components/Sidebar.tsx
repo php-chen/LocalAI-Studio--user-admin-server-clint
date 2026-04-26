@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Layout, Menu, Button } from 'antd';
-import { HomeOutlined, UserOutlined, SettingOutlined, LogoutOutlined } from '@ant-design/icons';
+import { HomeOutlined, UserOutlined, SettingOutlined, LogoutOutlined, ApiOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 
 const { Sider } = Layout;
@@ -21,6 +21,12 @@ const Sidebar: React.FC = () => {
       icon: <UserOutlined />,
       label: '用户管理',
       onClick: () => navigate('/users'),
+    },
+    {
+      key: 'ai-models',
+      icon: <ApiOutlined />,
+      label: 'AI模型配置',
+      onClick: () => navigate('/ai-models'),
     },
     {
       key: 'settings',
