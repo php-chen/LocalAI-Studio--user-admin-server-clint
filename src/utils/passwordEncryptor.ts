@@ -161,10 +161,6 @@ class PasswordEncryptor {
   hasPublicKey(): boolean {
     return this.publicKey !== null;
   }
-
-  setPublicKey(key: string): void {
-    this.publicKey = key;
-  }
 }
 
 export const passwordEncryptor = new PasswordEncryptor();

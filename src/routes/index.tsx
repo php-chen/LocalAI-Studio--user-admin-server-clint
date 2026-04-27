@@ -3,6 +3,9 @@ import Login from '../pages/Login';
 import Register from '../pages/Register';
 import Dashboard from '../pages/Dashboard';
 import Users from '../pages/Users';
+import Works from '../pages/Works';
+import Points from '../pages/Points';
+import Tasks from '../pages/Tasks';
 import Settings from '../pages/Settings';
 import AIModels from '../pages/AIModels';
 
@@ -29,6 +32,9 @@ const AppRoutes = () => {
       <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
       <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
       <Route path="/users" element={<PrivateRoute><Users /></PrivateRoute>} />
+      <Route path="/works" element={<PrivateRoute><Works /></PrivateRoute>} />
+      <Route path="/points" element={<PrivateRoute><Points /></PrivateRoute>} />
+      <Route path="/tasks" element={<PrivateRoute><Tasks /></PrivateRoute>} />
       <Route path="/ai-models" element={<PrivateRoute><AIModels /></PrivateRoute>} />
       <Route path="/settings" element={<PrivateRoute><Settings /></PrivateRoute>} />
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

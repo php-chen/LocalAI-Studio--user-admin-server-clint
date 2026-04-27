@@ -1407,7 +1407,8 @@
                 "properties": {
                   "task_id": {
                     "type": "string",
-                    "description": "任务ID（可选，不提供则自动生成）"
+                    "description": "任务ID",
+                    "required": true
                   },
                   "work_id": {
                     "type": "string",
@@ -1663,10 +1664,10 @@
         }
       }
     },
-    "/task/update": {
+    "/task/public/update": {
       "post": {
-        "summary": "更新任务",
-        "description": "更新任务信息",
+        "summary": "公开更新任务",
+        "description": "无需认证，更新任务信息",
         "tags": [
           "任务"
         ],
@@ -1677,8 +1678,13 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "integer",
+                  "work_id": {
+                    "type": "string",
+                    "description": "作品ID",
+                    "required": true
+                  },
+                  "task_id": {
+                    "type": "string",
                     "description": "任务ID",
                     "required": true
                   },
@@ -1793,13 +1799,32 @@
     },
     "/task/public/list": {
       "post": {
-        "summary": "公开查询待处理任务列表",
-        "description": "无需认证，查询所有待处理状态的任务",
+        "summary": "公开查询任务列表",
+        "description": "无需认证，根据状态码查询任务信息",
         "tags": [
           "任务"
         ],
         "requestBody": {
-          "required": false
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "QUEUING",
+                      "PRODUCING",
+                      "COMPLETED",
+                      "FAILED"
+                    ],
+                    "description": "任务状态（可选，不提供则查询所有状态）"
+                  }
+                }
+              }
+            }
+          }
         },
         "responses": {
           "200": {
@@ -1860,7 +1885,7 @@
     "/task/public/detail": {
       "post": {
         "summary": "公开查询任务详情",
-        "description": "无需认证，根据任务ID查询任务详情",
+        "description": "无需认证，根据作品ID查询任务详情",
         "tags": [
           "任务"
         ],
@@ -1871,9 +1896,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "task_id": {
+                  "work_id": {
                     "type": "string",
-                    "description": "任务ID",
+                    "description": "作品ID",
                     "required": true
                   }
                 }
