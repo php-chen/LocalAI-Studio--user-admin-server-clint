@@ -23,7 +23,14 @@ interface Work {
   created_at: number;
   updated_at: number;
 }
-const API_BASE_URL = 'http://127.0.0.1:5000';
+
+// API基础URL
+const isProduction = import.meta.env.PROD;
+
+const PROD_API_URL = 'http://103.236.97.248:60490';
+const DEV_API_URL = '/api';
+
+const API_BASE_URL = isProduction ? PROD_API_URL : DEV_API_URL;
 
 const Works: React.FC = () => {
   const [works, setWorks] = useState<Work[]>([]);
